@@ -1,0 +1,622 @@
+/* Yu Jinbo — personal homepage
+   Everything (fonts included) is served from this site: no external
+   requests, so the pages load the same way in mainland China and elsewhere.
+   To change the colour scheme, edit the variables in :root. */
+
+:root {
+  /* colours taken from the previous Google Sites page */
+  --bg: #fce5cd;          /* warm cream background */
+  --text: #262626;        /* body text */
+  --muted: #5f5f5f;       /* secondary text */
+  --title: #24678d;       /* site name, headings */
+  --link: #1155cc;        /* links */
+  --kw: #a64d79;          /* highlighted research keywords */
+  --line: rgba(0, 0, 0, 0.13);  /* thin rules */
+  --band: #434343;        /* footer band */
+  --band-text: #f2f2f2;
+  --band-label: #a4c2f4;
+  --max: 940px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; font-size: 17px; }   /* base for every rem size below (was the browser default 16px) */
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Lato", "LXGW WenKai", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans",
+               "Hiragino Kaku Gothic ProN", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------------------------------------------------------------- header */
+
+.site-header { position: relative; }
+
+.brand {
+  text-align: center;
+  padding: 40px 20px 26px;
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.brand a {
+  font-size: 2.35rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: var(--title);
+  line-height: 1.2;
+}
+.brand a:hover { text-decoration: none; }
+.brand .cjk {
+  font-size: 0.55em;
+  margin-left: 0.5em;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  vertical-align: 0.18em;
+}
+
+.site-nav {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.site-nav ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0 20px;
+  max-width: var(--max);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 42px;
+}
+.site-nav a {
+  display: block;
+  padding: 11px 0 9px;
+  color: var(--text);
+  border-bottom: 3px solid transparent;
+  font-size: 1rem;
+}
+.site-nav a:hover { color: var(--title); text-decoration: none; }
+.site-nav a[aria-current="page"] { border-bottom-color: var(--link); }
+
+/* menu button: only shown on small screens */
+.nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.nav-button { display: none; }
+
+/* ---------------------------------------------------------------- main */
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 46px 20px 56px;
+}
+
+h1 {
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--title);
+  margin: 0 0 22px;
+}
+h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--title);
+  margin: 34px 0 12px;
+}
+h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 24px 0 8px;
+}
+p { margin: 0 0 18px; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  width: 76%;
+  margin: 30px auto;
+}
+
+/* ---------------------------------------------------------------- home */
+
+.intro {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 42px;
+  align-items: start;
+  margin-bottom: 26px;
+}
+.portrait {
+  width: 260px;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+}
+.greeting {
+  margin: 0 0 18px;
+  font-size: 1.25rem;
+}
+.kw { font-weight: 700; font-style: italic; color: var(--kw); }
+
+.events { margin: 0; padding-left: 1.3em; }
+.events li { margin-bottom: 6px; }
+
+/* ---------------------------------------------------------------- lists */
+
+/* publications: numbered like 1. 2. 3. */
+ol.pubs { margin: 0 0 8px; padding-left: 1.8em; }
+ol.pubs > li { padding-left: 0.3em; margin-bottom: 16px; }
+ol.pubs > li::marker { color: var(--muted); }
+
+/* talks, events, proceedings: plain list */
+ul.entries { list-style: none; margin: 0 0 8px; padding: 0; }
+ul.entries > li { margin-bottom: 16px; }
+
+.title { font-weight: 700; color: #1c1c1c; }
+.detail { display: block; }
+.links { display: block; }
+.meta { color: var(--muted); }
+.pdf { font-weight: 700; }
+.talk-given::before { content: "Talk: "; color: var(--muted); }
+
+/* ---------------------------------------------------------------- links page */
+
+.people {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2px 24px;
+}
+
+/* ---------------------------------------------------------------- footer band */
+
+.site-footer {
+  background: var(--band);
+  color: var(--band-text);
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+.site-footer .cols {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 44px 20px 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 40px;
+}
+.site-footer a { color: var(--band-text); text-decoration: underline; text-underline-offset: 2px; }
+.site-footer a:hover { color: #fff; }
+.site-footer .band-label { color: var(--band-label); font-weight: 400; font-size: 0.93rem; margin: 0 0 2px; }
+.site-footer p { margin: 0 0 14px; }
+.site-footer address { font-style: normal; margin-bottom: 14px; }
+.site-footer ul { margin: 0; padding-left: 1.2em; }
+.copyright {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 20px 26px;
+  color: var(--band-label);
+  opacity: 0.8;
+  font-size: 0.82rem;
+}
+
+/* ---------------------------------------------------------------- small screens */
+
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+
+  .brand { padding: 16px 64px 14px 20px; text-align: left; }
+  .brand a { font-size: 1.6rem; }
+
+  .nav-button {
+    display: block;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .nav-button span,
+  .nav-button span::before,
+  .nav-button span::after {
+    position: absolute;
+    left: 11px;
+    width: 22px;
+    height: 2px;
+    background: var(--text);
+    content: "";
+  }
+  .nav-button span { top: 21px; }
+  .nav-button span::before { left: 0; top: -7px; }
+  .nav-button span::after { left: 0; top: 7px; }
+  .nav-toggle:focus-visible + .nav-button { outline: 2px solid var(--title); }
+
+  .site-nav { border-top: 1px solid var(--line); display: none; }
+  .nav-toggle:checked ~ .site-nav { display: block; }
+  .site-nav ul { flex-direction: column; gap: 0; padding: 4px 20px 8px; }
+  .site-nav a { padding: 9px 0; border-bottom: 0; }
+  .site-nav a[aria-current="page"] { color: var(--title); font-weight: 700; }
+
+  main { padding-top: 28px; }
+  .intro { grid-template-columns: 1fr; gap: 20px; }
+  .portrait { width: 100%; max-width: 300px; margin: 0 auto; }
+  hr { width: 100%; }
+
+  .site-footer .cols { grid-template-columns: 1fr; padding-top: 32px; }
+}
+
+/* ================================================================
+   Theme: maths notebook
+   graph-paper background, highlighter headings, wavy underline in the
+   menu, a polaroid photo with tape, and a chequered strip above the
+   footer.
+   ================================================================ */
+
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(36, 103, 141, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 103, 141, 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* menu: dashed line, wavy underline for the current page */
+.site-nav { border-top: 0; border-bottom: 2px dashed rgba(36, 103, 141, 0.35); }
+.site-nav a[aria-current="page"] {
+  border-bottom-color: transparent;
+  text-decoration: underline wavy var(--kw);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 7px;
+}
+.site-nav a:hover {
+  text-decoration: underline wavy var(--title);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 7px;
+}
+
+/* headings and keywords marked with a highlighter */
+h2 {
+  width: fit-content;
+  background: linear-gradient(transparent 58%, rgba(164, 194, 244, 0.75) 58%);
+  padding: 0 4px;
+  margin-left: -4px;
+}
+.kw {
+  font-style: normal;
+  color: var(--text);
+  background: linear-gradient(transparent 55%, rgba(166, 77, 121, 0.28) 55%);
+  padding: 0 2px;
+}
+hr { border-top: 2px dashed rgba(36, 103, 141, 0.3); }
+
+/* polaroid photo with a strip of tape */
+.polaroid {
+  position: relative;
+  margin: 6px 0 0;
+  background: #fff;
+  padding: 10px 10px 40px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transform: rotate(-2.5deg);
+  transition: transform 0.35s;
+}
+.polaroid:hover { transform: rotate(0deg) scale(1.02); }
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 26px;
+  margin-left: -48px;
+  background: rgba(164, 194, 244, 0.65);
+  transform: rotate(3deg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.polaroid .portrait { border-radius: 0; width: 240px; }
+
+/* chequered strip above the footer */
+.site-footer { position: relative; }
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 14px;
+  background: repeating-linear-gradient(90deg,
+    var(--title) 0 14px, var(--bg) 14px 16px,
+    var(--kw) 16px 30px, var(--bg) 30px 32px,
+    var(--link) 32px 46px, var(--bg) 46px 48px);
+  opacity: 0.85;
+}
+main { padding-bottom: 70px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid, .polaroid:hover { transition: none; }
+}
+
+@media (max-width: 720px) {
+  .polaroid { width: min(48%, 190px); margin: 10px auto 0; padding: 7px 7px 26px; }
+  .polaroid::before { width: 70px; height: 20px; margin-left: -35px; top: -9px; }
+  .polaroid .portrait { width: 100%; max-width: none; }
+}
+
+/* ================================================================
+   Phone menu: a small box that drops down from the top-right button,
+   floating over the page instead of pushing it down.
+   ================================================================ */
+.nav-backdrop { display: none; }
+
+@media (max-width: 720px) {
+  .site-header { border-bottom: 2px dashed rgba(36, 103, 141, 0.35); }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 62px;
+    right: 12px;
+    z-index: 30;
+    min-width: 200px;
+    background: #fffaf2;
+    border: 1.5px solid rgba(36, 103, 141, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  }
+  .site-nav::before {            /* little arrow pointing at the button */
+    content: "";
+    position: absolute;
+    top: -8px;
+    right: 29px;
+    width: 14px;
+    height: 14px;
+    background: #fffaf2;
+    border-left: 1.5px solid rgba(36, 103, 141, 0.35);
+    border-top: 1.5px solid rgba(36, 103, 141, 0.35);
+    transform: rotate(45deg);
+  }
+  .nav-toggle:checked ~ .site-nav { display: block; }
+  .site-nav ul { padding: 8px 0; }
+  .site-nav a { padding: 9px 22px; }
+  .site-nav a:hover { background: rgba(36, 103, 141, 0.07); }
+
+  /* tapping anywhere outside the box closes it */
+  .nav-backdrop { position: fixed; inset: 0; z-index: 25; }
+  .nav-toggle:checked ~ .nav-backdrop { display: block; }
+
+  /* the ☰ button turns into × while the menu is open */
+  .nav-button { z-index: 35; }
+  .nav-button span { transition: background 0.2s; }
+  .nav-button span::before,
+  .nav-button span::after { transition: transform 0.2s, top 0.2s; }
+  .nav-toggle:checked + .nav-button span { background: transparent; }
+  .nav-toggle:checked + .nav-button span::before { top: 0; transform: rotate(45deg); }
+  .nav-toggle:checked + .nav-button span::after { top: 0; transform: rotate(-45deg); }
+}
+
+/* floating points that link up (assets/particles.js) */
+.particles { position: fixed; inset: 0; pointer-events: none; z-index: -1; }
+@media print { .particles { display: none; } }
+
+/* Ulam spiral of primes behind the page (assets/primes.js) */
+.prime-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+@media print { .prime-bg { display: none; } }
+
+/* ================================================================
+   List pages (publications, talks, activities, links):
+   paper cards over the graph paper, compact timeline rows with a
+   calendar-style date tile, and darker text for easier reading.
+   ================================================================ */
+main { padding-top: 34px; }
+h1 { margin-bottom: 12px; }
+.summary { color: #4f4f4f; font-size: 0.95rem; margin: -4px 0 18px; }
+
+.card {
+  background: rgba(255, 251, 246, 0.93);
+  border: 1px solid rgba(36, 103, 141, 0.17);
+  border-radius: 14px;
+  padding: 4px 26px 12px;
+  margin: 0 0 22px;
+  box-shadow: 0 10px 26px -18px rgba(0, 0, 0, 0.35);
+}
+.card h2 { margin-top: 18px; margin-bottom: 8px; }
+
+/* year divider: "2026 - - - - -" */
+.year {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--title);
+  font-size: 0.95rem;
+  margin: 14px 0 2px;
+}
+.year::after { content: ""; flex: 1; border-top: 1px dashed rgba(36, 103, 141, 0.3); }
+
+/* timeline rows */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.row {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 4px 16px;
+  align-items: start;
+  padding: 9px 0;
+  line-height: 1.5;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.09);
+}
+.row:last-child { border-bottom: 0; }
+.when {
+  text-align: center;
+  background: #fff;
+  border: 1.5px solid rgba(36, 103, 141, 0.32);
+  border-radius: 8px;
+  padding: 3px 0 4px;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+.when .mon { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--kw); }
+.when .day { display: block; font-size: 0.92rem; font-weight: 700; color: var(--title); }
+.what .title { font-weight: 700; color: #1c1c1c; }
+.where { color: #4f4f4f; font-size: 0.94rem; }
+.where .sep { color: #9a9a9a; }
+.gave { font-size: 0.94rem; color: #333; margin-top: 3px; }
+.act { align-self: center; }
+
+/* links inside lists: dark text with a coloured underline, blue on hover */
+.row .title a, .where a, .people a, .useful a {
+  color: #1c1c1c;
+  text-decoration: underline;
+  text-decoration-color: rgba(36, 103, 141, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.row .title a:hover, .where a:hover, .people a:hover, .useful a:hover { color: var(--link); text-decoration-color: var(--link); }
+
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 1px 7px;
+  border-radius: 5px;
+  margin-right: 8px;
+  vertical-align: 1px;
+  background: rgba(166, 77, 121, 0.14);
+  color: #8b3762;
+}
+.badge.role { background: rgba(36, 103, 141, 0.14); color: #1d5878; }
+
+.pill {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 2px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--title);
+  color: var(--title);
+  background: #fff;
+  white-space: nowrap;
+}
+.pill:hover { background: var(--title); color: #fff; text-decoration: none; }
+.pill.pdf { background: var(--title); color: #fff; }
+.pill.pdf:hover { background: #1b4f6d; border-color: #1b4f6d; }
+
+/* publications */
+ol.pubs > li, ul.entries > li { margin-bottom: 12px; line-height: 1.55; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.detail { color: #333; }
+
+/* links page */
+.group-h { margin-top: 6px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 8px; }
+.card.small { margin: 0; padding: 12px 20px 14px; }
+.card.small h3 { margin: 2px 0 8px; color: var(--title); font-size: 1.02rem; }
+.card .people { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 3px 16px; }
+.useful { margin: 14px 0 6px; }
+
+@media (max-width: 720px) {
+  .card { padding: 2px 16px 10px; border-radius: 12px; }
+  .row { grid-template-columns: 48px 1fr; gap: 4px 12px; }
+  .act { grid-column: 2; align-self: start; margin-top: 2px; }
+  .cards { grid-template-columns: 1fr; }
+}
+.when .yr { display: block; font-size: 0.7rem; font-weight: 700; color: #6a6a6a; letter-spacing: 0.02em; }
+
+/* names never break across lines, so "Ade Irma Suriajaya (Chacha)" stays one person */
+.card .people { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.card .people li { white-space: nowrap; }
+
+/* links page: three group cards in a row, one name per line;
+   the growing list of scholars flows into as many columns as fit */
+.cards.three { grid-template-columns: repeat(3, 1fr); align-items: start; }
+.card .people.stack { display: block; }
+.card .people.stack li { margin-bottom: 5px; white-space: nowrap; }
+.card .people.columns { display: block; columns: 4 175px; column-gap: 28px; margin: 14px 0 8px; }
+.card .people.columns li { break-inside: avoid; white-space: nowrap; margin-bottom: 7px; }
+@media (max-width: 720px) {
+  .cards.three { grid-template-columns: 1fr; }
+  .card .people.columns { columns: 2 140px; column-gap: 18px; }
+}
+
+/* scholars read left to right, row by row (overrides the column flow above) */
+.card .people.columns {
+  columns: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 7px 20px;
+}
+.card .people.columns li { margin-bottom: 0; }
+@media (max-width: 720px) {
+  .card .people.columns { columns: auto; grid-template-columns: 1fr; }
+}
+
+/* useful links: a short list */
+ul.useful { list-style: none; padding: 0; margin: 14px 0 6px; }
+ul.useful li { margin-bottom: 10px; line-height: 1.6; }
+ul.useful li:last-child { margin-bottom: 4px; }
+/* a small square in front of each useful link, with wrapped lines indented under the text */
+ul.useful li { position: relative; padding-left: 22px; }
+ul.useful li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.62em;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--kw);
+}
+/* Young diagram markers (drawn by a small script on the links page) */
+ul.useful li.yt-mark { padding-left: 46px; min-height: 36px; }
+ul.useful li.yt-mark::before { display: none; }
+ul.useful li .yt { position: absolute; left: 2px; top: 3px; }
+
+/* Japanese text: Klee One (the design LXGW WenKai is based on), with
+   proportional kana spacing so katakana do not look loose */
+:lang(ja) {
+  font-family: "Lato", "Klee One", "LXGW WenKai", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  font-feature-settings: "palt";
+}
+
+/* fraktur letters such as the sl of sl_2 */
+.frak { font-family: "STIX Two Math", "Cambria Math", serif; font-weight: 400; font-size: 1.08em; }
+
+/* ================================================================
+   Text size: everything a little larger (base 17px, body text 18px;
+   on phones 16.5px / 17px). Chinese and Japanese are drawn at 97% so
+   that the English text gains a bit more than they do.
+   ================================================================ */
+body { font-size: 18px; }
+.where, .gave { font-size: 0.97rem; }
+.row { grid-template-columns: 60px 1fr auto; }
+@media (max-width: 720px) {
+  html { font-size: 16.5px; }
+  body { font-size: 17px; }
+  .row { grid-template-columns: 52px 1fr; }
+}
+
+/* brush calligraphy (Ma Shan Zheng) for a few Chinese headings */
+.brush {
+  font-family: "Ma Shan Zheng", "LXGW WenKai", serif;
+  font-weight: 400;
+  font-size: 1.35em;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  vertical-align: -0.06em;
+  margin-right: 0.15em;
+}
