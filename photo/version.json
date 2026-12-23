@@ -1,0 +1,18 @@
+{
+  "built": 1798048862265,
+  "file": "1798048862265.bin",
+  "size": 3060753,
+  "salt": "+eJ1DjfqLsWst6LjbWbA5A==",
+  "rounds": 600000,
+  "x": "NC9gYafyY69ZPktZRVk2UejMIWbq5hStyU6BhB_S9oc",
+  "y": "Ld5nilHTkXE-VnmYS6gbnWjjxd8L77JzjpEUiN6NleE",
+  "once": "BO1nU8trEYqU1tXR/Yw6vp5GrSG70MwN7Jve4kCY52HjbDaqc3po6k2eNyb1EKs7yEfzyWoijMQAa93HdNTP1aM=",
+  "check": "2Gedgapvg8JyvFe4B8n2pg==",
+  "trips": [
+    {
+      "name": "2026-12-23",
+      "file": "trips-2026-12-23.bin",
+      "once": "BNrQsOzTSjmlm5luymUcLgkWt+CCjgcnoj165Lg++TEetCJJSNWl0XVihDzHZYbv5z6H6zT4fI737AWx703waDo="
+    }
+  ]
+}

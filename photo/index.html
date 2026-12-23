@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>地球相册</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#12343b" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.json" />
+    <style>
+      body {
+        display: grid;
+        justify-content: center;
+        align-content: start;
+        margin: 0;
+        padding: 16vh 24px 24px; /* 靠上一些，手机弹出键盘时不会被挡住 */
+        background: #12343b;
+        color: #fff;
+        font: 16px/1.6 system-ui, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+      }
+
+      :is(main, form, section):not([hidden]) {
+        display: grid;
+        gap: 12px;
+        width: min(300px, 100vw - 48px);
+      }
+
+      img {
+        width: 80px;
+        margin: auto;
+      }
+
+      :is(h1, h2, p, ol) {
+        margin: 0;
+      }
+
+      h1 {
+        margin-bottom: 12px;
+        font-size: 24px;
+        text-align: center;
+      }
+
+      h2 {
+        font-size: 17px;
+      }
+
+      ol {
+        padding-left: 1.4em;
+      }
+
+      :is(input, button) {
+        min-height: 48px;
+        padding: 0 16px;
+        border: 0;
+        border-radius: 8px;
+        font: inherit;
+      }
+
+      input {
+        background: #fff;
+        color: #16292e;
+      }
+
+      button {
+        background: #c8321f;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button.quiet {
+        background: #ffffff1f;
+        font-weight: 400;
+      }
+
+      :disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+
+      :focus-visible {
+        outline: 2px solid #ff917c;
+        outline-offset: 2px;
+      }
+
+      :is(form p, [role='status']) {
+        text-align: center;
+      }
+
+      p {
+        color: #cfdcdd;
+      }
+
+      @media (pointer: coarse) {
+        .mac {
+          display: none;
+        }
+      }
+
+      @media not (pointer: coarse) {
+        .iphone {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="favicon.svg" alt="" />
+      <h1>地球相册</h1>
+      <section hidden>
+        <h2 class="iphone">请从主屏幕上的「地球相册」打开</h2>
+        <h2 class="mac">请从程序坞里的「地球相册」打开</h2>
+        <p>从图标打开以后，照片和行程会存在那里面，和浏览器里的是分开的。存在浏览器里的，一个星期没打开就可能被清掉。</p>
+        <p>还没有图标的话：</p>
+        <ol>
+          <li class="iphone">点「分享」，没看到就先点「···」。选「添加到主屏幕」，再点「添加」</li>
+          <li class="mac">点屏幕左上角的「文件」，选「添加到程序坞」</li>
+          <li>从图标打开，在那里输密码</li>
+        </ol>
+        <button type="button" class="quiet">就在浏览器里打开</button>
+      </section>
+      <!-- 输入框没有 name：万一脚本没有加载出来，浏览器自己提交表单时不会把密码带到网址里 -->
+      <form hidden>
+        <input type="password" autocomplete="current-password" enterkeyhint="go" aria-label="密码" placeholder="密码" required />
+        <button>打开</button>
+        <p>输对以后会记住。你加的照片和行程只存在这台设备上，不会上传。</p>
+      </form>
+      <p role="status">正在打开…</p>
+      <button type="button" id="again" hidden onclick="location.reload()">再试一次</button>
+    </main>
+    <script>
+      // 下面的脚本没有加载出来时（例如网络刚好断了），至少要有句话，还能再试
+      function failed() {
+        document.querySelector('[role=status]').textContent = '没有打开成功，请检查网络。'
+        document.getElementById('again').hidden = false
+      }
+    </script>
+    <script type="module" onerror="failed()">
+      import { current, fits, keyOf, openApp, savedKey, saveKey, stored, update } from './lock.js?1798048862265'
+      import { left, right, wait, wrong } from './tries.js?1798048862265'
+
+      const [form] = document.forms
+      const [input, button] = form.elements
+      const install = document.querySelector('section')
+      const again = document.getElementById('again')
+      const say = (text) => (document.querySelector('[role=status]').textContent = text)
+
+      install.querySelector('button').onclick = () => ask()
+      again.onclick = () => {
+        again.hidden = true
+        start()
+      }
+      form.onsubmit = (event) => {
+        event.preventDefault()
+        unlock()
+      }
+
+      async function start() {
+        if (/MicroMessenger/.test(navigator.userAgent)) {
+          say('在微信里打不开。点右上角的「···」，选「在浏览器中打开」。')
+        } else if (!navigator.serviceWorker || !window.caches || !window.DecompressionStream) {
+          say('这个浏览器打不开，多半是版本太旧。请更新系统，或者换成最新的 Safari、Chrome。')
+        } else if (savedKey()) {
+          enter()
+        } else if (!(await canKeepPhotos())) {
+          say('这是无痕窗口，照片存不进来，请换成普通窗口打开。')
+        } else if ((await indexedDB.databases?.())?.some(({ name }) => name === 'photo-globe')) {
+          ask('请重新输入密码，可能是换过了。已经存在这台设备上的照片和行程不受影响。')
+        } else if (navigator.vendor.startsWith('Apple') && !isInstalled()) {
+          install.hidden = false
+          say('')
+        } else {
+          ask()
+        }
+      }
+
+      function ask(text = '') {
+        install.hidden = true
+        form.hidden = false
+        say(text)
+        countDown()
+        input.focus()
+      }
+
+      async function unlock() {
+        if (wait()) return countDown() // 可能是在另一个标签页里输错的
+        button.disabled = true
+        say('正在核对…')
+        try {
+          const version = await current()
+          const key = await keyOf(input.value, version)
+          if (await fits(key, version)) {
+            right()
+            saveKey(key)
+            return enter()
+          }
+          wrong()
+          input.value = ''
+          say(`密码不对，还可以试 ${left()} 次。`)
+        } catch (error) {
+          console.warn(error)
+          say('连不上网站，请检查网络。')
+        }
+        button.disabled = false
+        countDown()
+        input.focus()
+      }
+
+      /** 输错太多次时，倒数到可以再试为止 */
+      function countDown() {
+        const seconds = Math.ceil(wait() / 1000)
+        if (seconds) {
+          const [m, s] = [Math.floor(seconds / 60), seconds % 60]
+          say(`输错太多次了，请等 ${m ? `${m} 分 ` : ''}${s} 秒再试。`)
+          setTimeout(countDown, 1000)
+        } else if (input.disabled) {
+          say('现在可以再试了。')
+        }
+        input.disabled = button.disabled = seconds > 0
+      }
+
+      /** 密码已经对了：没有下载过，或者有新版本，就先下载，然后重新打开，由 sw.js 拿出存好的 app。 */
+      async function enter() {
+        form.hidden = true
+        say('正在打开…')
+        try {
+          try {
+            const version = await current()
+            if (savedKey().x !== version.x) {
+              return ask('密码换过了，请输入新的。已经存在这台设备上的照片和行程不受影响。')
+            }
+            await update(savedKey(), version, (part) => say(part < 1 ? `正在下载，${Math.round(part * 100)}%` : '正在下载自带的行程…'))
+          } catch (error) {
+            if (!(await stored())) throw error
+            console.warn(error) // 没有网络，或者新版本没下载成功，就先用原来存着的
+          }
+          // 重新打开以后又回到这里，说明浏览器没有用上 sw.js：重装一次试试，还不行就停下，免得转个没完
+          const opening = Number(sessionStorage.getItem('photo-globe-opening'))
+          if (opening > 1) {
+            sessionStorage.removeItem('photo-globe-opening')
+            return say('没有打开成功。请把浏览器（或者桌面上的 app）完全关掉，再重新打开。')
+          }
+          if (opening) await (await navigator.serviceWorker.getRegistration())?.unregister()
+          await navigator.serviceWorker.register('sw.js')
+          await navigator.serviceWorker.ready
+          sessionStorage.setItem('photo-globe-opening', opening + 1)
+          openApp()
+        } catch (error) {
+          console.warn(error)
+          say(
+            error.name === 'QuotaExceededError'
+              ? '这台设备的存储空间不够了，清理一些再试。'
+              : '没有下载成功，请检查网络。如果网站刚更新过，等十分钟再试。密码不用再输。',
+          )
+          again.hidden = false
+        }
+      }
+
+      const isInstalled = () => navigator.standalone || matchMedia('(display-mode: standalone)').matches
+
+      /** 苹果设备的无痕窗口里能打开，但照片存不进去，所以先存一个试试。 */
+      function canKeepPhotos() {
+        return new Promise((resolve) => {
+          const name = 'photo-globe-test'
+          const request = indexedDB.open(name)
+          request.onupgradeneeded = () => request.result.createObjectStore('test')
+          request.onerror = () => resolve(false)
+          request.onsuccess = () => {
+            const writing = request.result.transaction('test', 'readwrite')
+            const end = (works) => {
+              request.result.close()
+              indexedDB.deleteDatabase(name)
+              resolve(works)
+            }
+            writing.oncomplete = () => end(true)
+            writing.onabort = () => end(writing.error?.name === 'QuotaExceededError') // 空间不够是另一回事
+            writing.objectStore('test').put(new Blob(['x']), 1)
+          }
+        })
+      }
+
+      start().catch((error) => {
+        console.warn(error)
+        failed()
+      })
+    </script>
+  </body>
+</html>
